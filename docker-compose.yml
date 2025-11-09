@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  backend:
+    build: .
+    command: npm run start:dev
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://user:root@db:5432/abac_lite?schema=public"
+      JWT_SECRET: "claveaccesso"
+    depends_on:
+      - db
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: abac_lite
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
